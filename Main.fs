@@ -6,7 +6,7 @@ open VMS.TPS.Common.Model.API
 [<assembly: ESAPIScript(IsWriteable = true)>]
 do ()
 
-/// Represents ESAPI script entry point
+/// Represents ESAPI script entry point 
 [<System.Runtime.CompilerServices.CompilerGeneratedAttribute>]
 type Script() =
 

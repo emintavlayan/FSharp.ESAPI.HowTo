@@ -1,5 +1,8 @@
 namespace VMS.TPS
 
+open FsToolkit.ErrorHandling
+open VMS.TPS.Common.Model.API
+
 (*
 --------------------------------------------------------------------------------
 ContextValidation.fs
@@ -8,10 +11,12 @@ This module is the ESAPI boundary gate.
 
 It exists to separate raw framework state from trusted application state.
 
-The ESAPI entrypoint gives us ScriptContext. That object is useful, but it is
-not yet application-ready. It may be missing patient, course, plan setup, or
-structure set. If workflow code starts directly from ScriptContext, the workflow
-usually becomes noisy, nested, and defensive. That makes the actual use case
+The ESAPI entrypoint gives us ScriptContext. 
+That object is not yet application-ready. 
+It may be missing patient, course, plan setup, or structure set. 
+
+If workflow code starts directly from ScriptContext, the workflow
+may become noisy, nested, and defensive. That makes the actual use case
 harder to read because the real work gets mixed with startup checks.
 
 The purpose of this module is to stop that from happening.
@@ -73,9 +78,6 @@ In short:
 
 --------------------------------------------------------------------------------
 *)
-
-open FsToolkit.ErrorHandling
-open VMS.TPS.Common.Model.API
 
 /// Represents validated application context for ESAPI workflows
 type AppContext =

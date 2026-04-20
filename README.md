@@ -59,4 +59,4 @@ Use this repo as:
 
 - a starter skeleton for new ESAPI scripts
 - a reference for boundary validation style
-- a companion to the broader F# doctrine notes
+- a companion to the broader F# doctrine notes 
